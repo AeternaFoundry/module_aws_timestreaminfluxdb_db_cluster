@@ -5,19 +5,19 @@ resource "aws_timestreaminfluxdb_db_cluster" "timestreaminfluxdb_db_clusters" {
   name                          = each.value.name
   vpc_security_group_ids        = each.value.vpc_security_group_ids
   vpc_subnet_ids                = each.value.vpc_subnet_ids
-  region                        = each.value.region
-  publicly_accessible           = each.value.publicly_accessible
-  port                          = each.value.port
-  password                      = each.value.password
-  organization                  = each.value.organization
-  network_type                  = each.value.network_type
-  deployment_type               = each.value.deployment_type
-  tags                          = each.value.tags
-  db_storage_type               = each.value.db_storage_type
-  db_parameter_group_identifier = each.value.db_parameter_group_identifier
-  bucket                        = each.value.bucket
   allocated_storage             = each.value.allocated_storage
+  bucket                        = each.value.bucket
+  db_parameter_group_identifier = each.value.db_parameter_group_identifier
+  db_storage_type               = each.value.db_storage_type
+  deployment_type               = each.value.deployment_type
   failover_mode                 = each.value.failover_mode
+  network_type                  = each.value.network_type
+  organization                  = each.value.organization
+  password                      = each.value.password
+  port                          = each.value.port
+  publicly_accessible           = each.value.publicly_accessible
+  region                        = each.value.region
+  tags                          = each.value.tags
   username                      = each.value.username
 
   dynamic "log_delivery_configuration" {
@@ -38,6 +38,15 @@ resource "aws_timestreaminfluxdb_db_cluster" "timestreaminfluxdb_db_clusters" {
     content {
       preferred_maintenance_window = maintenance_schedule.value.preferred_maintenance_window
       timezone                     = maintenance_schedule.value.timezone
+    }
+  }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
     }
   }
 }

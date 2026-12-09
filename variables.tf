@@ -28,6 +28,10 @@ Optional:
     - maintenance_schedule (block):
         - preferred_maintenance_window (required)
         - timezone (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -35,19 +39,19 @@ EOT
     name                          = string
     vpc_security_group_ids        = set(string)
     vpc_subnet_ids                = set(string)
-    region                        = optional(string)
-    publicly_accessible           = optional(bool)
-    port                          = optional(number)
-    password                      = optional(string)
-    organization                  = optional(string)
-    network_type                  = optional(string)
-    deployment_type               = optional(string)
-    tags                          = optional(map(string))
-    db_storage_type               = optional(string)
-    db_parameter_group_identifier = optional(string)
-    bucket                        = optional(string)
     allocated_storage             = optional(number)
+    bucket                        = optional(string)
+    db_parameter_group_identifier = optional(string)
+    db_storage_type               = optional(string)
+    deployment_type               = optional(string)
     failover_mode                 = optional(string)
+    network_type                  = optional(string)
+    organization                  = optional(string)
+    password                      = optional(string)
+    port                          = optional(number)
+    publicly_accessible           = optional(bool)
+    region                        = optional(string)
+    tags                          = optional(map(string))
     username                      = optional(string)
     log_delivery_configuration = optional(list(object({
       s3_configuration = optional(list(object({
@@ -59,6 +63,11 @@ EOT
       preferred_maintenance_window = string
       timezone                     = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
